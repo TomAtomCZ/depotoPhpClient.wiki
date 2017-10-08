@@ -1,4 +1,3 @@
-# Upload souborů
 Soubor lze nahrát k produktu nebo k objednávce. Pro lepší kontrolu při vyskladňování je vhodné, ke každému produktu nahrát obrázek (stačí 1) v rozumném rozlišení (alespoň 1024x768).
 ```
 $client->mutation('createFile', [
