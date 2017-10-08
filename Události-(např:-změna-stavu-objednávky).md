@@ -7,7 +7,7 @@
 | order.delete            | Storno/smazání objednávky                       |
 | order.processStatus     | Změna procesního stavu objednávky               |
 
-_Pokud máte zájem o zachytávání nějaké jiné události, v zásadě není problém, dejte vědět._
+> Pokud máte zájem o zachytávání nějaké jiné události, v zásadě není problém, dejte vědět.
 
 ## Registrace URL pro odběr událostí:
 Každé prodejní místo (checkout) může mít zaregistrovanou vlastní url. Můžeme vám ji nastavit ručně, nebo si ji nastavíte samy přes API:
