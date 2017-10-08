@@ -1,5 +1,3 @@
-# Procesní stavy objednávky
-
 | ID            | Název                |
 |---------------|----------------------|
 | recieved      | Přijatá              |
