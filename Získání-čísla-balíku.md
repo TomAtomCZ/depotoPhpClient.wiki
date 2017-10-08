@@ -1,5 +1,3 @@
-# Získání čísla balíku
-
 Potom co objednávka přejde do [procesního stavu](https://github.com/TomAtomCZ/depotoPhpClient/wiki/Procesn%C3%AD-stavy-objedn%C3%A1vky) "dispatched" (předáno dopravci) můžete na balících objednávky získat trackovací kódy:
 ```
 $client->query('order', [
