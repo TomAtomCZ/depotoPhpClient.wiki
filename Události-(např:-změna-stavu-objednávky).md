@@ -1,5 +1,5 @@
 ## Seznam událostí:
-_pokud máte zájem o zachytávání nějaké jiné události, v zásadě není problém, dejte vědět._
+_Pokud máte zájem o zachytávání nějaké jiné události, v zásadě není problém, dejte vědět._
 
 | Identifikace            | Popis                                           |
 |-------------------------|-------------------------------------------------|
