@@ -5,4 +5,4 @@ $client->query('order', [
         ], ['data' => ['packages' => ['code']], 'errors']
 );
 ```
-_Objednávka může mít přiřazeno víc balíků (trackovacích kódů)._
+>Objednávka může mít přiřazeno víc balíků (trackovacích kódů).
