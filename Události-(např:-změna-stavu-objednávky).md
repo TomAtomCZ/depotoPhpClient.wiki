@@ -19,7 +19,7 @@ $client->mutation('updateCheckout', [
 );
 ```
 
-Informace se na URL odesílají metodou POST a tělo requestu obsahuje JSON se typem, daty (payload) a časem vytvoření události (created). Například:
+Informace se na URL odesílají metodou POST a tělo requestu obsahuje JSON s typem, daty (payload) a časem vytvoření události (created). Například:
 
 ```js
 {
