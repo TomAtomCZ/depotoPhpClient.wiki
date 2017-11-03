@@ -1,8 +1,12 @@
-| ID            | Název                |
-|---------------|----------------------|
-| ppl           | PPL                  |
-| zasilkovna    | Zásilkovna           |
-| skynet        | Skynet               |
-| gls           | GLS                  |
-| personally    | Osobní odběr         |
+| ID            | Název                | Poznámka     |
+|---------------|----------------------|--------------|
+| ppl           | PPL                  | Pro CZ       |
+| zasilkovna    | Zásilkovna           | U doručovací adresy je nutné posílat _zasilkovnaAddressId_ |
+| skynet        | Skynet               | 
+| gls           | GLS                  | Pro zahraničí |
+| personally    | Osobní odběr         |    |
+
+> ID dopravce posílejte jako vlastnost objednávky _order.carrier_
+
+
 
