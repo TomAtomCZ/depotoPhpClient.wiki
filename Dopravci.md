@@ -5,6 +5,7 @@
 | skynet        | Skynet               | 
 | gls           | GLS                  | Pro zahraničí |
 | personally    | Osobní odběr         |    |
+| courier       | Kurýr                | Kurýr po Praze   |
 
 > ID dopravce posílejte jako vlastnost objednávky _order.carrier_
 
