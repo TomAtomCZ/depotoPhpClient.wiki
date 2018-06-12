@@ -1,5 +1,5 @@
 # Napojení Olicon logistic
-* Webové rozhraní skladu: https://client.depoto.cc
+* Webové rozhraní skladu: https://client.depoto.cz
 * Skladový systém Depoto komunikuje prostřednictvím GraphQL API. Přihlášení a komunikaci zapouzdřuje tato knihovna. Pro testovaní dotazů a pro přehled dostupných endpointů/metod můžete využít GraphQL Explorer: https://server1.depoto.cz/graphql/explorer který vyžaduje přihlašovací token, který získáte po vyplnění přihlašovacícj údajů zde: https://server1.depoto.cz/
 * Popis základních metod: https://github.com/TomAtomCZ/depotoPhpClient/blob/master/API_BASICS.md
 * Obecně je nutné:
