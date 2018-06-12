@@ -4,7 +4,7 @@
 * Popis základních metod: https://github.com/TomAtomCZ/depotoPhpClient/blob/master/API_BASICS.md
 * Obecně je nutné:
   1. Nastavit / zkontrolovat nastavení pokladny (prodejního místa): https://client.depoto.cz/#/checkouts
-     * Pokladna by mě lamít přiřazený sklad a platební metody, které chcete používat.
+     * Pokladna by měla mít přiřazený sklad a platební metody, které chcete používat.
      * Platební metody je potřeba vytvořit zde: https://client.depoto.cz/#/payments
   2. Nahrát produkty metodou _createProduct_ (a k ním ideálně přiřadit předem vytvořené dodavatele metodou _createSupplier_)
   3. Zajistit aktualizaci produktu po změně v eshopu: _updateProduct_
