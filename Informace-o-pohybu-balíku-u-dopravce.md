@@ -1,4 +1,4 @@
->Jednou denně (aktuálně v 22:30) stahujeme informace o pohybu balíků od dopravců
+>Jednou denně (aktuálně v 22:30) stahujeme informace o pohybu balíků od dopravců. Vždy stahujeme informace o všech balících odeslaných maximálně 31 dní zpět.
 
 ```php
 // Získání stavů balíků podle ID objednávky:
