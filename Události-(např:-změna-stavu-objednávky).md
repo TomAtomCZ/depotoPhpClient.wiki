@@ -14,7 +14,7 @@ Každé prodejní místo (checkout) může mít zaregistrovanou vlastní url. M�
 ```php
 $client->mutation('updateCheckout', [
             'id' => 132456, #Depoto ID vašeho prodejního místa
-            'event_url' => 'https://moje.url/event_subscriber.php'
+            'eventUrl' => 'https://moje.url/event_subscriber.php'
         ], ['data' => ['id', 'event_url'], 'errors']
 );
 ```
