@@ -6,6 +6,9 @@
 | order.status            | Změna stavu objednávky (reservation > bill)     |
 | order.delete            | Storno/smazání objednávky                       |
 | order.processStatus     | Změna procesního stavu objednávky               |
+| productMovePack.create  | Vytvoření příjemky/výdejky/rezervace            |
+| productMovePack.update  | Změna příjemky/výdejky/rezervace                |
+| productMovePack.delete  | Smazání příjemky/výdejky/rezervace              |
 
 > Pokud máte zájem o zachytávání nějaké jiné události, v zásadě není problém, dejte vědět.
 
