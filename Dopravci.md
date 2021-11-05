@@ -2,9 +2,9 @@
 |---------------|----------------------|--------------|
 | ppl           | PPL                  | Pro CZ       |
 | gls           | GLS                  | Pro zahraničí |
-| zasilkovna    | Zásilkovna           | U doručovací adresy je nutné posílat _zasilkovnaAddressId_ |
+| zasilkovna    | Zásilkovna           | U doručovací adresy je nutné posílat _branchId_ |
 | zasilkovna_cp    | Česká pošta          | Česká pošta přes Zásilkovnu |
-| ulozenka    | Uloženka           | U doručovací adresy je nutné posílat _zasilkovnaAddressId_ |
+| ulozenka    | Uloženka           | U doručovací adresy je nutné posílat _branchId_ |
 | ulozenka_cp    | Česká pošta          | Česká pošta přes Uloženku |
 | ulozenka_sp    | Slovenská pošta          | Slovenská pošta přes Uloženku |
 | ulozenka_dpd    | DPD          | DPD přes Uloženku |
