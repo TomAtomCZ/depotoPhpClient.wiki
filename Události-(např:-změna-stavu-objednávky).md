@@ -36,3 +36,7 @@ Informace se na URL odesílají metodou POST a tělo requestu obsahuje JSON s ty
 ```
 
 Na základě události a ID entity (objednávky, produktu, ...), si přes API stáhnete informace, které vás zajímají. Například [čísla balíků přiřazené k objednávce po předání dopravci](https://github.com/TomAtomCZ/depotoPhpClient/wiki/Z%C3%ADsk%C3%A1n%C3%AD-%C4%8D%C3%ADsla-bal%C3%ADku).
+
+## Nakládání s událostmi:
+**S událostmi z Depota nikdy nenakládejte v reálném čase tak, jak přijdou.** Události si ukládejte do vlastní fronty (typ události + ID objektu + doplňková data - např. čísla balíků v případě změny stavu objednávky) a zpracovávejte např. cronem či jiným typem workera.
+Depoto očekává, že doba spojení bude v řádu milisekund. Dlouhá spojení po několika sekundách automaticky ukončí. Stejně tak serveru, který bude vracet velmi často chyby typu 5XX, bude odejmut webhook.
