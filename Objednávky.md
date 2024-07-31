@@ -27,3 +27,19 @@ Správně by tedy např. u platby kartou mělo být posláno false a v momentě,
 Naopak true u dobírek, os. odběrů, platby na fakturu, atp.
 
 Speciálním typem plateb jsou tzv. "platby se splatností", kdy by měl eshop posílat isPaid = false, ale objednávky by se měly expedovat ihned bez ohledu na platbu. V takovém případě je potřeba zaškrtnout v depotu u dané platby "expedovat neuhrazené".
+
+# Vystavení faktury
+
+Fakturu je možné vystavit v rámci mutace _createOrder_ či _updateOrder_ posláním 
+```php
+$result = $depoto->mutation('createOrder', 
+    [
+        'status' => 'bill', // 'reservation' = objednávka
+        'billNumber' => ..., // číslo faktury (volitelné) - pokud nevyplníte, vezme se následující číslo z číselné řady dané pokladny
+        'dateBill' => date("Y-m-d H:i:s"),
+        'dateDue' => ..., // datum splatnosti (volitelné)
+        'dateTax' => ..., // datum zdanitelného plnění (volitelné)
+    ]
+    ['data' => ['id']]);
+```
+
