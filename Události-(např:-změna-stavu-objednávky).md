@@ -12,7 +12,7 @@
 ## Registrace URL pro odběr událostí:
 Každé prodejní místo (checkout) může mít zaregistrovanou vlastní url. Můžeme vám ji nastavit ručně, nebo si ji nastavíte samy přes API:
 ```php
-$client->mutation('updateCheckout', [
+$depoto->mutation('updateCheckout', [
             'id' => 132456, #Depoto ID vašeho prodejního místa
             'eventUrl' => 'https://moje.url/event_subscriber.php'
         ], ['data' => ['id', 'event_url'], 'errors']
@@ -43,8 +43,16 @@ Depoto očekává, že doba spojení bude v řádu milisekund. Dlouhá spojení 
 ## Příklad implementace "product.availability"
 
 ```php
-$depotIds = $client->getCheckoutDepotIds();
-$res = $client->query('product', ['id' => $event['payload']['id']], [
+$depotIds = [];
+$res = $depoto->query('checkout', ['id' => 123], [
+    'data' => ['id', 'depots' => ['id']],
+    'errors'
+]);
+foreach ($res['data']['depots'] as $d) {
+    $depotIds[] = $d['id'];
+}
+
+$res = $depoto->query('product', ['id' => $event['payload']['id']], [
     'data' => [
         'id', 'code', 'quantityAvailable', 'isBundle',
         'quantities' => ['depot' => ['id'], 'quantityAvailable', 'quantityStock', 'quantityReservation']
@@ -69,7 +77,7 @@ foreach ($res['data']['quantities'] as $d) {
 ## Příklad implementace "order.processStatus"
 
 ```php
-$res = $client->query('order', ['id' => $event['payload']['id']], [
+$res = $depoto->query('order', ['id' => $event['payload']['id']], [
     'data' => ['id', 'reservationNumber', 'status' => ['id'],
         'processStatusRelation' => ['status' => ['id']], 'packages' => ['id', 'code', 'sent']
     ],
