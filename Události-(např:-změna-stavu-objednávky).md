@@ -1,4 +1,4 @@
-## Seznam událostí:
+## Seznam základních událostí:
 | Identifikace / typ            | Popis                                           |
 |-------------------------|-------------------------------------------------|
 | product.availability    | Změna dostupnosti (počtu kusů skladem) produktu |
@@ -6,11 +6,8 @@
 | order.status            | Změna stavu objednávky (reservation > bill)     |
 | order.delete            | Storno/smazání objednávky                       |
 | order.processStatus     | Změna procesního stavu objednávky               |
-| productMovePack.create  | Vytvoření příjemky/výdejky/rezervace            |
-| productMovePack.update  | Změna příjemky/výdejky/rezervace                |
-| productMovePack.delete  | Smazání příjemky/výdejky/rezervace              |
 
-> Pokud máte zájem o zachytávání nějaké jiné události, v zásadě není problém, dejte vědět.
+> Seznam všech událostí najdete v Depotu v sekci Nastavení -> Pokladny -> úprava konkrétní pokladny. Události jsou vždy ve tvaru "entita.event". Entita = product / order / productMovePack / atd. . Event = create / update / delete / atp.
 
 ## Registrace URL pro odběr událostí:
 Každé prodejní místo (checkout) může mít zaregistrovanou vlastní url. Můžeme vám ji nastavit ručně, nebo si ji nastavíte samy přes API:
@@ -40,3 +37,48 @@ Na základě události a ID entity (objednávky, produktu, ...), si přes API st
 ## Nakládání s událostmi:
 **S událostmi z Depota nikdy nenakládejte v reálném čase tak, jak přijdou.** Události si ukládejte do vlastní fronty (typ události + ID objektu + doplňková data - např. čísla balíků v případě změny stavu objednávky) a zpracovávejte např. cronem či jiným typem workera.
 Depoto očekává, že doba spojení bude v řádu milisekund. Dlouhá spojení po několika sekundách automaticky ukončí. Stejně tak serveru, který bude vracet velmi často chyby typu 5XX, bude odejmut webhook.
+
+# Příklad práce se základními událostmi:
+
+## Příklad implementace "product.availability"
+
+```php
+$depotIds = $client->getCheckoutDepotIds();
+$res = $client->query('product', ['id' => $event['payload']['id']], [
+    'data' => [
+        'id', 'code', 'quantityAvailable', 'isBundle',
+        'quantities' => ['depot' => ['id'], 'quantityAvailable', 'quantityStock', 'quantityReservation']
+    ],
+    'errors'
+]);
+
+$quantityStock = 0;
+$quantityReservation = 0;
+$quantityAvailable = 0;
+foreach ($res['data']['quantities'] as $d) {
+    if (in_array($d['depot']['id'], $depotIds)) {
+        $quantityStock += $d['quantityStock'];
+        $quantityReservation += $d['quantityReservation'];
+        $quantityAvailable += $d['quantityAvailable'];
+    }
+}
+
+// v e-shopu nabízejte maximální množství kusů = $quantityAvailable
+```
+
+## Příklad implementace "order.processStatus"
+
+```php
+$res = $client->query('order', ['id' => $event['payload']['id']], [
+    'data' => ['id', 'reservationNumber', 'status' => ['id'],
+        'processStatusRelation' => ['status' => ['id']], 'packages' => ['id', 'code', 'sent']
+    ],
+    'errors'
+]);
+
+if (isset($data['id']) && count($data['packages'])) {
+    foreach ($data['packages'] as $package) {
+        // kód zásilky = $package['code']
+    }
+}
+```
