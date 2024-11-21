@@ -52,6 +52,10 @@ foreach ($res['data']['depots'] as $d) {
     $depotIds[] = $d['id'];
 }
 
+// poznámka - výše uvedené $depotIds si prosím nestahujte live, ale ukládejte si k sobě do nastavení. K nastavení pokladny nedochází tak často a product.availability nejčastěji volaný event (volá se po vytvoření / změně objednávky, rezervací, příjmu, výdeji, převodu mezi sklady). Naopak si prosím rozšiřte eventy o checkout.update, díky kterému se dozvíte o změně nastavení pokladny, mj. při změně přiřazených skladů.
+
+
+
 $res = $depoto->query('product', ['id' => $event['payload']['id']], [
     'data' => [
         'id', 'code', 'quantityAvailable', 'isBundle',
